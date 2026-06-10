@@ -1,56 +1,66 @@
-# 🪐 Hệ Mặt Trời / Solar System
+# 🎓 Edu Playgrounds
 
-> Part of [edu-playgrounds](https://github.com/phuc-nt/edu-playgrounds) — a collection of
-> interactive, bilingual (VI/EN) simulations for curious learners.
+Bộ sưu tập mô phỏng tương tác **song ngữ Việt–Anh** giúp học sinh tiểu học và trung học khám phá thế giới.
+A collection of **bilingual (VI/EN)** interactive simulations for curious elementary & middle-school learners.
 
-Mô phỏng hệ mặt trời 3D tương tác, song ngữ Việt–Anh — **2 phiên bản để so sánh**.  
-An interactive 3D solar system simulation, bilingual Vietnamese–English — **2 versions to compare**.
-
-![Three.js](https://img.shields.io/badge/Three.js-r166-blue)
 ![Vite](https://img.shields.io/badge/Vite-5-purple)
-![Tests](https://img.shields.io/badge/tests-35%20unit%20%2B%2043%20E2E-brightgreen)
+![Three.js](https://img.shields.io/badge/Three.js-r166-blue)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-## 🌐 Live demo
+## 🌐 Live
 
 **https://solar-system-4vw.pages.dev** (Cloudflare Pages)
 
-| | 🌌 Bản 1 — Cổ điển `/v1` | 🚀 Bản 2 — Sống động `/v2` |
+## 📦 Apps
+
+| App | Mô tả / Description | Live |
 |---|---|---|
-| Đồ hoạ / Graphics | Màu phẳng, gọn nhẹ | Texture NASA 2K, bloom, mây Trái Đất, vành đai Sao Thổ, Mặt Trăng, vành đai tiểu hành tinh, nền Ngân Hà |
-| Tương tác / Interactions | Chọn hành tinh, info panel, tốc độ, quỹ đạo/nhãn | Tất cả v1 + 🚀 tour du hành, 🧠 đố vui, ⚖️ cân vũ trụ, 💡 fun facts |
-| Đối tượng / Audience | Xem nhanh / quick overview | Học sinh tiểu học / elementary students |
+| 🪐 [solar-system](apps/solar-system/) | Hệ Mặt Trời 3D — 2 phiên bản để so sánh: v1 cổ điển gọn nhẹ, v2 texture NASA + tour, đố vui, cân vũ trụ / 3D solar system — classic v1 vs. vivid educational v2 | [v1](https://solar-system-4vw.pages.dev/solar-system/v1) · [v2](https://solar-system-4vw.pages.dev/solar-system/v2) |
+| 🌗 earth-moon-sun | Ngày–đêm, bốn mùa, pha Mặt Trăng / Day–night, seasons, moon phases | _coming soon_ |
 
-## Tính năng / Features
+## 🧭 Định hướng / Vision
 
-- 🌍 Chu kỳ quỹ đạo và tự quay theo số liệu thật — Sao Kim & Thiên Vương quay nghịch chiều đúng vật lý
-- 🖱️ Nhấp hành tinh (trong cảnh 3D hoặc danh sách) → camera bám theo + bảng thông tin
-- 🇻🇳🇬🇧 Đổi ngôn ngữ tức thì ở mọi trạng thái, kể cả giữa quiz hay tour đang chạy
-- ⏱️ Thanh tốc độ thang mũ 0.5–500 ngày/giây, tạm dừng, bật/tắt quỹ đạo và nhãn
-- **(v2)** 🚀 Tour du hành 9 điểm — narration viết giọng kể chuyện cho trẻ em
-- **(v2)** 🧠 Đố vui 10 câu trắc nghiệm song ngữ, phản hồi tức thì, huy chương kết quả
-- **(v2)** ⚖️ Cân nặng vũ trụ — nhập cân nặng, thấy mình nặng bao nhiêu trên từng thiên thể
-- **(v2)** 💡 "Bạn có biết?" — fun fact viết kiểu trẻ em cho mỗi hành tinh
+Mỗi app là một "sân chơi" nhỏ, tự chứa, theo cùng nguyên tắc:
 
-## Chạy / Run
+- **Song ngữ là tính năng cốt lõi** — đổi VI ⇄ EN tức thì ở mọi trạng thái
+- **Tương tác trước, lý thuyết sau** — học sinh nghịch, quan sát, rồi mới đọc giải thích
+- **Số liệu thật** — chu kỳ quỹ đạo, trọng lực, kích thước theo dữ liệu khoa học
+- **Không backend, không tracking** — static site, chạy được offline sau lần tải đầu
+
+Chủ đề dự kiến: vật lý nhân–quả (ném xiên, con lắc, khúc xạ), sinh học (tế bào, chuỗi thức ăn),
+Trái Đất & vũ trụ (vòng tuần hoàn nước, các mùa), toán trực quan, hệ phức (Game of Life, boids).
+
+## 🚀 Chạy / Run
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # solar-system @ http://localhost:5173
+npm test           # all unit tests
+npm run build      # build all apps → dist/
 ```
 
-## Test
+## 🗂 Cấu trúc / Structure
 
-```bash
-npm test                          # 35 unit tests (Vitest)
-npm run build && npm run preview & # serve dist :4173
-node tests/e2e-smoke.mjs          # 16 E2E checks — v1
-node tests/e2e-v2.mjs             # 27 E2E checks — v2 (macOS + Chrome)
+```
+edu-playgrounds/
+├── index.html            # Hub landing page (app picker)
+├── _redirects            # Cloudflare Pages redirects (old URLs → new)
+├── apps/
+│   └── solar-system/     # npm workspace @edu-playgrounds/solar-system
+│       ├── v1.html  v2.html
+│       ├── src/  src2/  tests/  public/
+│       └── vite.config.js   # base /solar-system/, outDir ../../dist/solar-system
+└── dist/                 # build output: hub + one folder per app
 ```
 
-## Stack
+Mỗi app là một npm workspace độc lập, build vào `dist/<app-name>/` với `base: '/<app-name>/'`.
 
-Vite (multi-page) · Three.js (OrbitControls, CSS2DRenderer, UnrealBloomPass) · Vitest · puppeteer-core  
-Textures: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0, NASA data)
+## 📚 Docs
 
-v2 **kế thừa** v1 qua ES import / spread / `@import` — không copy code. Xem [DEVLOG.md](DEVLOG.md) và [CONTRIBUTING.md](CONTRIBUTING.md).
+- [DEVLOG.md](DEVLOG.md) — nhật ký phát triển: thời gian, token, bài học / dev diary with time & token analysis
+- [CONTRIBUTING.md](CONTRIBUTING.md) — cấu trúc, kiến trúc kế thừa v1→v2, cách thêm app mới
+- [CHANGELOG.md](CHANGELOG.md)
+
+## 📄 License
+
+MIT — textures: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0, NASA data). See [LICENSE](LICENSE).

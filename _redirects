@@ -1,0 +1,5 @@
+# Old URLs (pre-monorepo) → new app paths
+/v1 /solar-system/v1 301
+/v2 /solar-system/v2 301
+/v1.html /solar-system/v1 301
+/v2.html /solar-system/v2 301

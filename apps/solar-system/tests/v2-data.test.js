@@ -14,7 +14,7 @@ describe('v2 enriched planet data', () => {
 
   it('every body has texture, emoji, gravity and a bilingual fun fact', () => {
     for (const body of [SUN, MOON, ...PLANETS]) {
-      expect(body.texture, `${body.id} texture`).toMatch(/^\/textures\/.+\.(jpg|png)$/);
+      expect(body.texture, `${body.id} texture`).toMatch(/^textures\/.+\.(jpg|png)$/);
       expect(body.emoji, `${body.id} emoji`).toBeTruthy();
       expect(body.gravity, `${body.id} gravity`).toBeGreaterThan(0);
       expect(body.funFact?.en, `${body.id} funFact.en`).toBeTruthy();
@@ -30,7 +30,7 @@ describe('v2 enriched planet data', () => {
       PLANETS.find((p) => p.id === 'saturn').ringTexture,
     ];
     for (const p of paths) {
-      expect(existsSync(resolve(PUBLIC, '.' + p)), p).toBe(true);
+      expect(existsSync(resolve(PUBLIC, p)), p).toBe(true);
     }
   });
 

@@ -5,33 +5,50 @@ Contributions are welcome — bug fixes, new features, translations, or texture 
 ## Getting started
 
 ```bash
-git clone <repo-url>
-cd solar-system
+git clone git@github.com:phuc-nt/edu-playgrounds.git
+cd edu-playgrounds
 npm install
 npm run dev       # http://localhost:5173
 ```
 
-## Project structure
+## Project structure (monorepo)
+
+The repo is an npm-workspaces monorepo. Each app lives in `apps/<name>/`, builds
+with `base: '/<name>/'` into `dist/<name>/`, and the root `index.html` is the hub
+page linking to all apps.
 
 ```
-solar-system/
-├── index.html          # Version picker landing page
-├── v1.html             # Version 1 entry point (classic)
-├── v2.html             # Version 2 entry point (vivid + educational)
-├── src/                # v1 source — shared by v2 via import
-│   ├── planets.js      # Planet data + orbital math (pure, no DOM)
-│   ├── i18n.js         # Bilingual dictionary + runtime helpers
-│   ├── main.js         # Three.js scene, controls, UI
-│   └── style.css
-├── src2/               # v2 source — extends src/ without copying
-│   ├── data.js         # Extends planets.js: textures, gravity, quiz, tour, fun facts
-│   ├── i18n.js         # Extends i18n.js: 20 new strings for educational features
-│   ├── main.js         # Three.js scene with bloom, Moon, asteroids + activity UI
-│   └── style.css       # @imports src/style.css and adds new panels
-├── public/textures/    # 2K planet textures (CC BY 4.0, Solar System Scope / NASA)
-├── tests/              # Unit tests (Vitest) + E2E tests (puppeteer-core)
-└── vite.config.js      # Multi-page build: index, v1, v2
+edu-playgrounds/
+├── index.html              # Hub landing page (app picker)
+├── _redirects              # Cloudflare Pages redirects (old URLs → new)
+├── package.json            # workspaces: apps/* — root scripts fan out
+└── apps/
+    └── solar-system/
+        ├── v1.html             # Version 1 entry point (classic)
+        ├── v2.html             # Version 2 entry point (vivid + educational)
+        ├── src/                # v1 source — shared by v2 via import
+        │   ├── planets.js      # Planet data + orbital math (pure, no DOM)
+        │   ├── i18n.js         # Bilingual dictionary + runtime helpers
+        │   ├── main.js         # Three.js scene, controls, UI
+        │   └── style.css
+        ├── src2/               # v2 source — extends src/ without copying
+        │   ├── data.js         # Extends planets.js: textures, gravity, quiz, tour, fun facts
+        │   ├── i18n.js         # Extends i18n.js: 20 new strings for educational features
+        │   ├── main.js         # Three.js scene with bloom, Moon, asteroids + activity UI
+        │   └── style.css       # @imports src/style.css and adds new panels
+        ├── public/textures/    # 2K planet textures (CC BY 4.0, Solar System Scope / NASA)
+        ├── tests/              # Unit tests (Vitest) + E2E tests (puppeteer-core)
+        └── vite.config.js      # base /solar-system/, multi-page build: v1, v2
 ```
+
+## Adding a new app
+
+1. Create `apps/<name>/` with its own `package.json` (`@edu-playgrounds/<name>`) and
+   `vite.config.js` setting `base: '/<name>/'` and `outDir: '../../dist/<name>'`.
+2. Add a card for it in the root `index.html` hub.
+3. Keep it bilingual: every UI string needs both `vi` and `en` (see the i18n pattern
+   in `apps/solar-system/src/i18n.js`).
+4. `npm run build` at the root builds all workspaces and copies the hub into `dist/`.
 
 ## Architecture note: v2 extends v1, never copies
 
@@ -55,11 +72,11 @@ This means a fix to `src/planets.js` automatically applies to v2.
 ## Running tests
 
 ```bash
-npm test                        # 35 unit tests (Vitest)
+npm test                        # 35 unit tests (Vitest), from repo root
 npm run build
-npm run preview &               # starts :4173
-node tests/e2e-smoke.mjs        # 16 E2E checks — v1 (macOS + Chrome required)
-node tests/e2e-v2.mjs           # 27 E2E checks — v2
+npm run preview &               # serves dist/ on :4173
+node apps/solar-system/tests/e2e-smoke.mjs   # 16 E2E checks — v1 (macOS + Chrome required)
+node apps/solar-system/tests/e2e-v2.mjs      # 27 E2E checks — v2
 ```
 
 E2E tests require Google Chrome installed at the standard macOS path.

@@ -3,7 +3,7 @@
 import puppeteer from 'puppeteer-core';
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const URL = 'http://localhost:4173/v2.html';
+const URL = 'http://localhost:4173/solar-system/v2.html';
 
 let failures = 0;
 function check(name, ok, detail = '') {

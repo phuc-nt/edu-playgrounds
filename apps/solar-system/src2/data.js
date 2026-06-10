@@ -6,7 +6,7 @@ export { orbitalAngularSpeed, rotationAngularSpeed, orbitPosition } from '../src
 
 const EXTRAS = {
   sun: {
-    texture: '/textures/2k_sun.jpg',
+    texture: 'textures/2k_sun.jpg',
     emoji: '☀️',
     gravity: 27.9,
     funFact: {
@@ -15,7 +15,7 @@ const EXTRAS = {
     },
   },
   mercury: {
-    texture: '/textures/2k_mercury.jpg',
+    texture: 'textures/2k_mercury.jpg',
     emoji: '🪨',
     gravity: 0.38,
     funFact: {
@@ -24,7 +24,7 @@ const EXTRAS = {
     },
   },
   venus: {
-    texture: '/textures/2k_venus_atmosphere.jpg',
+    texture: 'textures/2k_venus_atmosphere.jpg',
     emoji: '🌕',
     gravity: 0.91,
     funFact: {
@@ -33,8 +33,8 @@ const EXTRAS = {
     },
   },
   earth: {
-    texture: '/textures/2k_earth_daymap.jpg',
-    cloudsTexture: '/textures/2k_earth_clouds.jpg',
+    texture: 'textures/2k_earth_daymap.jpg',
+    cloudsTexture: 'textures/2k_earth_clouds.jpg',
     emoji: '🌍',
     gravity: 1,
     funFact: {
@@ -43,7 +43,7 @@ const EXTRAS = {
     },
   },
   mars: {
-    texture: '/textures/2k_mars.jpg',
+    texture: 'textures/2k_mars.jpg',
     emoji: '🔴',
     gravity: 0.38,
     funFact: {
@@ -52,7 +52,7 @@ const EXTRAS = {
     },
   },
   jupiter: {
-    texture: '/textures/2k_jupiter.jpg',
+    texture: 'textures/2k_jupiter.jpg',
     emoji: '🟠',
     gravity: 2.53,
     funFact: {
@@ -61,8 +61,8 @@ const EXTRAS = {
     },
   },
   saturn: {
-    texture: '/textures/2k_saturn.jpg',
-    ringTexture: '/textures/2k_saturn_ring_alpha.png',
+    texture: 'textures/2k_saturn.jpg',
+    ringTexture: 'textures/2k_saturn_ring_alpha.png',
     emoji: '🪐',
     gravity: 1.07,
     funFact: {
@@ -71,7 +71,7 @@ const EXTRAS = {
     },
   },
   uranus: {
-    texture: '/textures/2k_uranus.jpg',
+    texture: 'textures/2k_uranus.jpg',
     emoji: '🔵',
     gravity: 0.89,
     funFact: {
@@ -80,7 +80,7 @@ const EXTRAS = {
     },
   },
   neptune: {
-    texture: '/textures/2k_neptune.jpg',
+    texture: 'textures/2k_neptune.jpg',
     emoji: '💙',
     gravity: 1.14,
     funFact: {
@@ -100,7 +100,7 @@ export const MOON = {
   orbitRadius: 1.9, // around Earth
   orbitalPeriodDays: 27.3,
   rotationPeriodHours: 655.7,
-  texture: '/textures/2k_moon.jpg',
+  texture: 'textures/2k_moon.jpg',
   emoji: '🌙',
   gravity: 0.17,
   color: 0xbbbbbb,
@@ -119,7 +119,7 @@ export const MOON = {
   },
 };
 
-export const MILKY_WAY_TEXTURE = '/textures/2k_stars_milky_way.jpg';
+export const MILKY_WAY_TEXTURE = 'textures/2k_stars_milky_way.jpg';
 
 // ---------- Guided tour (in order from the Sun outward) ----------
 export const TOUR_STOPS = [

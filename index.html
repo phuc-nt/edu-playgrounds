@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hệ Mặt Trời | Solar System — Chọn phiên bản</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>" />
+  <title>Edu Playgrounds — Mô phỏng giáo dục tương tác / Interactive learning simulations</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -17,12 +17,13 @@
       align-items: center;
       justify-content: center;
       gap: 36px;
-      padding: 24px;
+      padding: 40px 24px;
     }
     h1 { font-size: 32px; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 24px rgba(122,162,255,.7); text-align: center; }
-    p.sub { color: #9aa3bd; text-align: center; }
+    p.sub { color: #9aa3bd; text-align: center; max-width: 560px; line-height: 1.6; }
+    .section-title { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #5d688a; text-align: center; }
     .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    a.card {
+    a.card, .card.soon {
       display: block;
       width: 300px;
       padding: 28px 24px;
@@ -34,32 +35,48 @@
       transition: transform .2s, border-color .2s, box-shadow .2s;
     }
     a.card:hover { transform: translateY(-4px); border-color: #7aa2ff; box-shadow: 0 8px 40px rgba(122,162,255,.25); }
+    .card.soon { opacity: .55; border-style: dashed; }
     .card .emoji { font-size: 44px; }
     .card h2 { font-size: 20px; margin: 12px 0 8px; color: #7aa2ff; }
     .card p { font-size: 14px; line-height: 1.5; color: #9aa3bd; }
     .badge { display: inline-block; margin-top: 12px; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(120,150,255,.4); color: #bcc8ee; }
+    footer { font-size: 13px; color: #5d688a; text-align: center; }
+    footer a { color: #7aa2ff; text-decoration: none; }
   </style>
 </head>
 <body>
   <div>
-    <h1>Hệ Mặt Trời 🪐 Solar System</h1>
-    <p class="sub">Chọn phiên bản để khám phá / Pick a version to explore</p>
+    <h1>🎓 Edu Playgrounds</h1>
+    <p class="sub">Bộ sưu tập mô phỏng tương tác song ngữ Việt–Anh giúp học sinh khám phá thế giới.<br/>
+    A collection of bilingual VI/EN interactive simulations for curious learners.</p>
   </div>
   <div class="cards">
-    <a class="card" href="/v1.html">
+    <a class="card" href="/solar-system/v1.html">
       <div class="emoji">🌌</div>
-      <h2>Bản 1 — Cổ điển / Classic</h2>
+      <h2>Hệ Mặt Trời — Bản 1</h2>
       <p>Mô phỏng gọn nhẹ với màu phẳng, quỹ đạo và bảng thông tin song ngữ.</p>
       <p>Lightweight simulation: flat colors, orbits, bilingual info panels.</p>
-      <span class="badge">v1</span>
+      <span class="badge">solar-system v1</span>
     </a>
-    <a class="card" href="/v2.html">
+    <a class="card" href="/solar-system/v2.html">
       <div class="emoji">🚀</div>
-      <h2>Bản 2 — Sống động / Vivid</h2>
+      <h2>Hệ Mặt Trời — Bản 2</h2>
       <p>Texture thật của NASA, Mặt Trăng, vành đai tiểu hành tinh + tour du hành, đố vui, cân nặng vũ trụ cho học sinh.</p>
       <p>Real textures, the Moon, asteroid belt + guided tour, quiz, and space weight for kids.</p>
-      <span class="badge">v2 ✨</span>
+      <span class="badge">solar-system v2 ✨</span>
     </a>
   </div>
+  <p class="section-title">Sắp ra mắt / Coming soon</p>
+  <div class="cards">
+    <div class="card soon">
+      <div class="emoji">🌗</div>
+      <h2>Trái Đất – Mặt Trăng – Mặt Trời</h2>
+      <p>Ngày–đêm, bốn mùa và các pha Mặt Trăng. / Day–night, seasons & moon phases.</p>
+      <span class="badge">coming soon</span>
+    </div>
+  </div>
+  <footer>
+    <a href="https://github.com/phuc-nt/edu-playgrounds">github.com/phuc-nt/edu-playgrounds</a>
+  </footer>
 </body>
 </html>
