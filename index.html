@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Mặt Trời | Solar System — Chọn phiên bản</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪐</text></svg>" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: radial-gradient(ellipse at 50% 40%, #101630 0%, #04060f 70%);
+      color: #e8ecf8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 24px;
+    }
+    h1 { font-size: 32px; letter-spacing: 3px; text-transform: uppercase; text-shadow: 0 0 24px rgba(122,162,255,.7); text-align: center; }
+    p.sub { color: #9aa3bd; text-align: center; }
+    .cards { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    a.card {
+      display: block;
+      width: 300px;
+      padding: 28px 24px;
+      background: rgba(10,14,28,.82);
+      border: 1px solid rgba(120,150,255,.25);
+      border-radius: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    a.card:hover { transform: translateY(-4px); border-color: #7aa2ff; box-shadow: 0 8px 40px rgba(122,162,255,.25); }
+    .card .emoji { font-size: 44px; }
+    .card h2 { font-size: 20px; margin: 12px 0 8px; color: #7aa2ff; }
+    .card p { font-size: 14px; line-height: 1.5; color: #9aa3bd; }
+    .badge { display: inline-block; margin-top: 12px; font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(120,150,255,.4); color: #bcc8ee; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Hệ Mặt Trời 🪐 Solar System</h1>
+    <p class="sub">Chọn phiên bản để khám phá / Pick a version to explore</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="/v1.html">
+      <div class="emoji">🌌</div>
+      <h2>Bản 1 — Cổ điển / Classic</h2>
+      <p>Mô phỏng gọn nhẹ với màu phẳng, quỹ đạo và bảng thông tin song ngữ.</p>
+      <p>Lightweight simulation: flat colors, orbits, bilingual info panels.</p>
+      <span class="badge">v1</span>
+    </a>
+    <a class="card" href="/v2.html">
+      <div class="emoji">🚀</div>
+      <h2>Bản 2 — Sống động / Vivid</h2>
+      <p>Texture thật của NASA, Mặt Trăng, vành đai tiểu hành tinh + tour du hành, đố vui, cân nặng vũ trụ cho học sinh.</p>
+      <p>Real textures, the Moon, asteroid belt + guided tour, quiz, and space weight for kids.</p>
+      <span class="badge">v2 ✨</span>
+    </a>
+  </div>
+</body>
+</html>

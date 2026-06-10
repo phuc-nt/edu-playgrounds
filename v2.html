@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Mặt Trời ✨ | Solar System v2</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>" />
+  <link rel="stylesheet" href="/src2/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <div id="loading"><div class="spinner"></div><p data-i18n="loading">Đang tải vũ trụ…</p></div>
+
+    <header id="topbar">
+      <h1 data-i18n="title">Hệ Mặt Trời</h1>
+      <div id="topbar-right">
+        <a href="/" id="back-link" title="Chọn phiên bản">⌂</a>
+        <div id="lang-switch">
+          <button id="lang-vi" class="lang-btn active">VI</button>
+          <button id="lang-en" class="lang-btn">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="planet-list"></nav>
+
+    <aside id="info-panel" class="hidden">
+      <button id="info-close">×</button>
+      <h2 id="info-name"></h2>
+      <p id="info-desc"></p>
+      <table id="info-facts"></table>
+      <div id="info-funfact">
+        <h3>💡 <span data-i18n="didYouKnow">Bạn có biết?</span></h3>
+        <p id="funfact-text"></p>
+      </div>
+      <button id="btn-reset-view" data-i18n="resetView">Xem toàn cảnh</button>
+    </aside>
+
+    <!-- Educational activity launcher -->
+    <div id="activities">
+      <button id="btn-tour" class="activity-btn">🚀 <span data-i18n="tour">Du hành</span></button>
+      <button id="btn-quiz" class="activity-btn">🧠 <span data-i18n="quiz">Đố vui</span></button>
+      <button id="btn-weight" class="activity-btn">⚖️ <span data-i18n="weight">Cân vũ trụ</span></button>
+    </div>
+
+    <!-- Guided tour -->
+    <div id="tour-panel" class="hidden">
+      <button id="tour-close">×</button>
+      <div id="tour-emoji"></div>
+      <h2 id="tour-name"></h2>
+      <p id="tour-text"></p>
+      <div id="tour-nav">
+        <button id="tour-prev">◀ <span data-i18n="prev">Trước</span></button>
+        <div id="tour-dots"></div>
+        <button id="tour-next"><span data-i18n="next">Tiếp</span> ▶</button>
+      </div>
+    </div>
+
+    <!-- Quiz modal -->
+    <div id="quiz-overlay" class="hidden">
+      <div id="quiz-panel">
+        <button id="quiz-close">×</button>
+        <div id="quiz-progress"></div>
+        <h2 id="quiz-question"></h2>
+        <div id="quiz-options"></div>
+        <p id="quiz-feedback"></p>
+        <button id="quiz-next" class="hidden" data-i18n="nextQuestion">Câu tiếp theo</button>
+        <div id="quiz-result" class="hidden">
+          <div id="quiz-medal"></div>
+          <h2 id="quiz-score"></h2>
+          <p id="quiz-comment"></p>
+          <button id="quiz-retry" data-i18n="playAgain">Chơi lại</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Space weight calculator -->
+    <div id="weight-panel" class="hidden">
+      <button id="weight-close">×</button>
+      <h2>⚖️ <span data-i18n="weightTitle">Cân nặng vũ trụ</span></h2>
+      <p data-i18n="weightIntro">Nhập cân nặng của em để xem em nặng bao nhiêu trên các hành tinh khác!</p>
+      <div id="weight-input-row">
+        <input id="weight-input" type="number" min="1" max="500" value="30" />
+        <span>kg</span>
+      </div>
+      <div id="weight-results"></div>
+      <p id="weight-fun"></p>
+    </div>
+
+    <footer id="controls">
+      <div class="control-group">
+        <label data-i18n="speed">Tốc độ</label>
+        <input id="speed" type="range" min="0" max="3" step="0.01" value="1.3" />
+        <span id="speed-value">1×</span>
+      </div>
+      <div class="control-group buttons">
+        <button id="btn-pause" data-i18n="pause">Tạm dừng</button>
+        <button id="btn-orbits" class="toggled" data-i18n="orbits">Quỹ đạo</button>
+        <button id="btn-labels" class="toggled" data-i18n="labels">Nhãn</button>
+      </div>
+      <p id="hint" data-i18n="hint">Nhấp vào hành tinh để khám phá • Kéo để xoay • Lăn chuột để thu phóng</p>
+    </footer>
+  </div>
+  <script type="module" src="/src2/main.js"></script>
+</body>
+</html>
