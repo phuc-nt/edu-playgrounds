@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "scripts": {
     "dev": "npm run dev -w @edu-playgrounds/solar-system",
-    "build": "rm -rf dist && npm run build --workspaces && cp index.html _redirects dist/",
+    "build": "rm -rf dist && npm run build --workspaces --if-present && cp index.html _redirects dist/",
     "preview": "python3 -m http.server 4173 -d dist",
     "test": "vitest run",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name solar-system"

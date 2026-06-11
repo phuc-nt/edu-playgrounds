@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuỗi thức ăn | Food Chain</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="left">
+        <a href="/" id="back-link" title="Edu Playgrounds">⌂</a>
+        <h1 data-i18n="title">🦊 Chuỗi thức ăn: Cỏ · Thỏ · Cáo</h1>
+      </div>
+      <div class="lang-switch">
+        <button id="lang-vi" class="active">VI</button>
+        <button id="lang-en">EN</button>
+      </div>
+    </header>
+
+    <canvas id="scene"></canvas>
+
+    <div id="hint"></div>
+    <div id="event-banner" hidden></div>
+
+    <aside id="chart-panel">
+      <div id="chart-title"></div>
+      <canvas id="chart" width="300" height="120"></canvas>
+      <div id="legend"></div>
+      <p id="why-text"></p>
+    </aside>
+
+    <footer id="controls">
+      <button id="add-grass"></button>
+      <button id="add-rabbit"></button>
+      <button id="add-fox"></button>
+      <button id="remove-foxes" class="scenario"></button>
+      <label><span data-i18n="speed"></span>
+        <input type="range" id="speed" min="0.5" max="4" step="0.5" value="1" />
+      </label>
+      <button id="play-btn"></button>
+      <button id="reset-btn"></button>
+    </footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

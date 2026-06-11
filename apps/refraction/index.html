@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khúc xạ & Cầu vồng | Refraction & Rainbows</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌈</text></svg>" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="left">
+        <a href="/" id="back-link" title="Edu Playgrounds">⌂</a>
+        <h1 data-i18n="title">🌈 Ánh sáng: Khúc xạ & Cầu vồng</h1>
+      </div>
+      <nav id="modes">
+        <button class="mode-btn active" data-mode="refraction" data-i18n="modeRefraction"></button>
+        <button class="mode-btn" data-mode="prism" data-i18n="modePrism"></button>
+        <button class="mode-btn" data-mode="rainbow" data-i18n="modeRainbow"></button>
+      </nav>
+      <div class="lang-switch">
+        <button id="lang-vi" class="active">VI</button>
+        <button id="lang-en">EN</button>
+      </div>
+    </header>
+
+    <canvas id="scene"></canvas>
+
+    <div id="hint"></div>
+
+    <div id="tir-banner" hidden></div>
+
+    <aside id="info-panel">
+      <div id="info-values"></div>
+      <p id="info-why"></p>
+    </aside>
+
+    <footer id="controls">
+      <label id="slider-wrap">
+        <span id="slider-label"></span>
+        <input type="range" id="angle-slider" min="1" max="89" step="0.5" value="45" />
+        <span id="slider-value"></span>
+      </label>
+      <div id="material-wrap">
+        <span data-i18n="material"></span>
+        <select id="material"></select>
+      </div>
+      <button id="swap-btn"></button>
+    </footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

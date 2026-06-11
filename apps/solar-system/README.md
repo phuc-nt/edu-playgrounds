@@ -28,4 +28,4 @@ npm test         # 35 unit tests
 Vite · Three.js · Vitest · puppeteer-core  
 Textures: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0, NASA data)
 
-See [DEVLOG.md](../../DEVLOG.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
+See [DEVLOG.md](./DEVLOG.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).

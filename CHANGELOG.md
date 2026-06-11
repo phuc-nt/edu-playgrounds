@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.0] — 2026-06-11
+
+### Added
+- **Five new bilingual apps**, one npm workspace each, all built on the shared
+  scaffold (topbar / mode tabs / hint / info panel / VI⇄EN switch):
+  - 🌗 **earth-moon-sun** — why we have seasons (fixed axial tilt in world space),
+    the 8 moon phases (two-ellipse inset rendering) and day–night, in Three.js
+    with real textures; 3 modes, 13 unit tests
+  - 💧 **water-cycle** — 150-drop particle state machine
+    (ocean → vapor → cloud → rain → river → ocean) over a pure-function terrain;
+    heat and wind sliders show cause and effect; 10 unit tests
+  - 🌈 **refraction** — real geometric optics: Snell's law, total internal
+    reflection, Cauchy dispersion; prism splits white light into 7 colors,
+    rainbow mode reproduces the textbook 42°/40.5° red/violet angles; 13 unit tests
+  - 🦊 **food-chain** — agent-based grass–rabbit–fox ecosystem with seeded RNG,
+    population chart, and a "what if the foxes disappear?" scenario; 13 unit tests
+  - 🌋 **plate-tectonics** — divergent (seafloor spreading with magnetic stripes),
+    convergent (subduction, volcano), transform (stick-slip earthquakes with a
+    bending road as strain gauge); 11 unit tests
+- `packages/shared` (`@edu-playgrounds/shared`): i18n factory, language-switch
+  wiring, and test helpers reused by every app
+- Combined E2E smoke suite for the five new apps (33 checks: canvas renders,
+  VI⇄EN switch, mode tabs, zero console errors)
+- Hub landing page now lists all six apps; per-app DEVLOG.md files plus a root
+  DEVLOG index with cumulative time/token totals
+
 ## [2.0.0] — 2026-06-10
 
 ### Added
