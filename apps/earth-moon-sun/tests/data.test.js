@@ -5,6 +5,7 @@ import {
   northernSeason, OPPOSITE_SEASON, orbitAngle, phaseAt,
   illuminatedFraction, isDaytime, latLonToVector, approxDate,
   spinForHour, moonLocalPos, eclipseAt, MOON_INCLINATION_DEG, DISPLAY_TILT_DEG,
+  discOverlapFraction, solarObscuration, lunarImmersion, SUN_ANG_R, MOON_DISC_R,
 } from '../src/data.js';
 import { STRINGS } from '../src/i18n.js';
 
@@ -130,6 +131,43 @@ describe('eclipses', () => {
     const realAlignR = 1.7 / 60; // earth shadow radius / moon distance, in orbit units
     expect(eclipseAt(0, MOON_INCLINATION_DEG, realAlignR)).toBe('none');
     expect(eclipseAt(0, 0, realAlignR)).toBe('solar'); // aligned node -> eclipse
+  });
+});
+
+describe('eclipse light curves', () => {
+  it('disc overlap: 0 when separated, 1 when the bigger disc swallows the smaller', () => {
+    expect(discOverlapFraction(SUN_ANG_R + MOON_DISC_R, SUN_ANG_R, MOON_DISC_R)).toBe(0);
+    expect(discOverlapFraction(1, 0.1, 0.1)).toBe(0);
+    expect(discOverlapFraction(0, SUN_ANG_R, MOON_DISC_R)).toBe(1); // moon disc is wider
+    expect(discOverlapFraction(0, 1, 0.5)).toBeCloseTo(0.25); // area ratio when r2 < r1
+  });
+
+  it('disc overlap is partial in between and shrinks as the discs separate', () => {
+    const mid = discOverlapFraction(0.15, SUN_ANG_R, MOON_DISC_R);
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    expect(discOverlapFraction(0.1, SUN_ANG_R, MOON_DISC_R)).toBeGreaterThan(
+      discOverlapFraction(0.2, SUN_ANG_R, MOON_DISC_R),
+    );
+  });
+
+  it('solar obscuration: total at flat new moon, partial nearby, zero away and when tilted', () => {
+    expect(solarObscuration(0, 0)).toBe(1);
+    const partial = solarObscuration(0.6, 0);
+    expect(partial).toBeGreaterThan(0);
+    expect(partial).toBeLessThan(1);
+    expect(solarObscuration(2.5, 0)).toBe(0); // moon well clear of the sun
+    expect(solarObscuration(LUNAR_MONTH_DAYS / 2, 0)).toBe(0); // wrong side entirely
+    expect(solarObscuration(0, DISPLAY_TILT_DEG)).toBe(0); // tilt lifts the moon off the line
+  });
+
+  it('lunar immersion: full at flat full moon, zero at new moon, graze at most when tilted', () => {
+    expect(lunarImmersion(LUNAR_MONTH_DAYS / 2, 0)).toBe(1);
+    expect(lunarImmersion(0, 0)).toBe(0);
+    expect(lunarImmersion(LUNAR_MONTH_DAYS / 2, DISPLAY_TILT_DEG)).toBeLessThan(0.08);
+    const partial = lunarImmersion(LUNAR_MONTH_DAYS / 2 + 1.8, 0);
+    expect(partial).toBeGreaterThan(0);
+    expect(partial).toBeLessThan(1);
   });
 });
 

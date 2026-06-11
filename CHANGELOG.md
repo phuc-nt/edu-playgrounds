@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.0] — 2026-06-11
+
+### Added
+- **earth-moon-sun: realistic eclipse light + cinematic animation**
+  - Continuous light curves replace the on/off eclipse state: true disc-overlap
+    (lens formula) obscuration for solar eclipses, umbra-immersion depth for
+    lunar ones — both pure functions with unit tests
+  - The whole 3D scene dims with sun coverage (point + ambient light driven by
+    the obscuration curve); the Moon tints smoothly white → copper-red as it
+    sinks into the umbra; the shadow patch on Earth is now a soft gradient that
+    grows and deepens with coverage
+  - "View from Earth" inset: the Moon's disc sliding across the Sun at its true
+    angular offset, sky that only darkens near totality and a corona that
+    flares at 100%; on the lunar side, Earth's umbra creeping across the Moon
+    with the blood-moon color blend, plus a live "% covered" readout
+  - Preset buttons now play a ~6-12 s slow-motion sweep into maximum eclipse
+    (speed eases 0.55 → 0.12 days/s as the discs touch), cancelled by any
+    manual input; partial percentages tick up in the info panel and banners
+    appear only at ≥99%
+  - Eclipse E2E rewritten for the animated flow (9 checks, banner waits)
+
 ## [3.1.0] — 2026-06-11
 
 ### Added

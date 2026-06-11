@@ -86,6 +86,35 @@ Bài học: **hai công thức tự nhất quán với nhau vẫn có thể cùn
 nguyệt thực / trượt bóng, 0 lỗi console). Thời gian nâng cấp ~25 phút, output thêm
 ~4.000 token (data +2,3 kB, main +3,9 kB, i18n +2,1 kB, test +2,4 kB, css +1 kB, E2E 2,3 kB).
 
+## Nâng cấp 2 — 2026-06-11: ánh sáng thật + animation điện ảnh cho thực
+
+Yêu cầu người dùng: "phải có mô phỏng ánh sáng và animation như thật". Nâng từ
+trạng thái bật/tắt (có thực / không thực) lên **đường cong ánh sáng liên tục**:
+
+- **Toán che khuất thật:** `discOverlapFraction` — công thức thấu kính (diện tích
+  giao hai hình tròn) cho độ che Mặt Trời 0→100%; `solarObscuration(age, tilt)` và
+  `lunarImmersion(age, tilt)` là hai đường cong mượt theo tuổi trăng, test được.
+- **Trời tối dần như thật:** cường độ PointLight + AmbientLight giảm theo độ che
+  (−80% / −55% lúc toàn phần) — cả cảnh 3D tối sầm đúng lúc toàn phần.
+- **Khung "Nhìn từ Trái Đất":** canvas vẽ đúng góc nhìn người đứng dưới đất.
+  Nhật thực: đĩa Trăng trượt qua đĩa Mặt Trời ở đúng offset góc từ toán, bầu trời
+  chỉ tối hẳn khi che >90% (mũ bậc 3 — đúng như ngoài đời), **vành nhật hoa** lóe
+  ra khi che 100%. Nguyệt thực: bóng tối Trái Đất (đường tròn to gấp 2,14 lần)
+  **loang dần** qua mặt trăng, chuyển màu đồng đỏ theo độ chìm — trăng máu.
+- **Trăng máu mượt:** màu Mặt Trăng 3D lerp trắng→đỏ đồng theo `lunarImmersion`
+  thay vì đổi màu đột ngột; vệt bóng trên Trái Đất đổi sang texture gradient mềm,
+  to và đậm dần theo độ che.
+- **Animation quay chậm:** nút 🌑/🌕 giờ chạy một cú sweep ~6–12 s: Mặt Trăng lướt
+  vào, **chậm dần như slow-motion** khi hai đĩa bắt đầu chạm nhau (0,55 → 0,3 →
+  0,12 ngày/s theo độ che), dừng đúng cực đại. Kéo slider / bấm nút khác là hủy.
+- Banner chỉ hiện khi ≥99%; pha một phần hiển thị **% bị che** chạy số.
+
+4 unit test mới (tổng 24): lens formula (0 / 1 / một phần / đơn điệu), obscuration
+toàn phần–một phần–lệch–nghiêng, immersion (nghiêng 25° chỉ sượt ~6% — ra quyết định
+ngưỡng UI 8%). E2E viết lại thành 9 check chờ animation bằng `waitForFunction`
+(banner ngay khi vào mode → % một phần → toàn phần → 100% trong inset → miss khi
+nghiêng → nguyệt thực). Thời gian ~20 phút, output thêm ~5.000 token.
+
 ## Cấu trúc
 
 ```

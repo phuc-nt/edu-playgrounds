@@ -49,12 +49,15 @@ export const STRINGS = {
     eclipseHint: 'Drag the Moon around its orbit — when Sun, Moon and Earth line up, you get an eclipse!',
     eclipseWhy:
       'Solar eclipse: at NEW moon, the Moon can block the Sun and cast its small shadow on Earth — day turns dark for a few minutes. Lunar eclipse: at FULL moon, the Moon can pass through Earth’s shadow and glow red. It doesn’t happen every month because the Moon’s orbit is tilted about 5° (exaggerated here so you can see it) — most months the shadows just miss!',
-    gotoSolar: '🌑 Solar eclipse',
-    gotoLunar: '🌕 Lunar eclipse',
+    gotoSolar: '🌑 Watch a solar eclipse',
+    gotoLunar: '🌕 Watch a lunar eclipse',
     tiltOrbit: '📐 Tilted orbit (real!)',
     solarNow: '🌑 SOLAR ECLIPSE! The Moon’s shadow falls on Earth — daytime goes dark!',
     lunarNow: '🌕 LUNAR ECLIPSE! The Moon is inside Earth’s shadow and turns red!',
     eclipseMiss: '😮 The shadow slips above or below — NO eclipse this month. That’s why eclipses are rare!',
+    viewFromEarth: '👀 View from Earth',
+    sunCovered: 'Sun covered',
+    moonInShadow: 'Moon in shadow',
   },
   vi: {
     title: 'Trái Đất · Mặt Trăng · Mặt Trời',
@@ -104,12 +107,15 @@ export const STRINGS = {
     eclipseHint: 'Kéo Mặt Trăng quanh quỹ đạo — khi Mặt Trời, Mặt Trăng, Trái Đất thẳng hàng là có thực!',
     eclipseWhy:
       'Nhật thực: lúc trăng NON, Mặt Trăng che Mặt Trời và đổ chiếc bóng nhỏ xuống Trái Đất — giữa ban ngày trời tối sầm vài phút. Nguyệt thực: lúc trăng TRÒN, Mặt Trăng đi vào bóng của Trái Đất và đỏ rực lên. Không phải tháng nào cũng có, vì quỹ đạo Mặt Trăng nghiêng ~5° (hình vẽ phóng đại cho dễ thấy) — đa số tháng, bóng trượt qua mất!',
-    gotoSolar: '🌑 Nhật thực',
-    gotoLunar: '🌕 Nguyệt thực',
+    gotoSolar: '🌑 Xem nhật thực',
+    gotoLunar: '🌕 Xem nguyệt thực',
     tiltOrbit: '📐 Quỹ đạo nghiêng (như thật!)',
     solarNow: '🌑 NHẬT THỰC! Bóng Mặt Trăng đổ xuống Trái Đất — giữa ban ngày trời tối sầm!',
     lunarNow: '🌕 NGUYỆT THỰC! Mặt Trăng đi vào bóng Trái Đất và đỏ rực lên!',
     eclipseMiss: '😮 Bóng trượt lên trên / xuống dưới — tháng này KHÔNG có thực. Vì thế thực mới hiếm!',
+    viewFromEarth: '👀 Nhìn từ Trái Đất',
+    sunCovered: 'Mặt Trời bị che',
+    moonInShadow: 'Phần Trăng trong bóng tối',
   },
 };
 

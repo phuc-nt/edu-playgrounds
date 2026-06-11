@@ -129,6 +129,48 @@ export function eclipseAt(age, tiltDeg = 0, alignR = 0.35) {
   return 'none';
 }
 
+// ---------- eclipse light curves (smooth 0..1, drive lighting + inset) ----------
+
+// Angular sizes in orbit-radius units. The Moon disc is drawn ~20% wider than
+// the Sun so totality lasts a visible moment (real eclipses: up to ~7% wider);
+// UMBRA_R matches the drawn shadow cone radius at the Moon's distance.
+export const SUN_ANG_R = 0.16;
+export const MOON_DISC_R = 0.19;
+export const UMBRA_R = 0.3;
+export const MOON_BODY_R = 0.14;
+
+function clamp01(v) {
+  return Math.max(0, Math.min(1, v));
+}
+
+// Overlap area of two discs (separation d, radii r1 and r2) as a fraction of
+// the r1 disc — the classic lens formula. This IS the eclipse magnitude.
+export function discOverlapFraction(d, r1, r2) {
+  if (d >= r1 + r2) return 0;
+  if (d <= Math.abs(r2 - r1)) return r2 >= r1 ? 1 : (r2 * r2) / (r1 * r1);
+  const d1 = (d * d + r1 * r1 - r2 * r2) / (2 * d);
+  const d2 = d - d1;
+  const seg = (r, x) =>
+    r * r * Math.acos(Math.max(-1, Math.min(1, x / r))) - x * Math.sqrt(Math.max(r * r - x * x, 0));
+  return clamp01((seg(r1, d1) + seg(r2, d2)) / (Math.PI * r1 * r1));
+}
+
+// Fraction of the Sun's disc hidden by the Moon, as seen from Earth.
+export function solarObscuration(age, tiltDeg = 0) {
+  const p = moonLocalPos(age, tiltDeg, 1);
+  if (p.x > -0.3) return 0; // moon must sit on the sunward side
+  const off = Math.hypot(p.y, p.z); // ⊥ distance from the sun-earth line
+  return discOverlapFraction(off, SUN_ANG_R, MOON_DISC_R);
+}
+
+// How deep the Moon sits inside Earth's umbra: 0 outside, 1 fully immersed.
+export function lunarImmersion(age, tiltDeg = 0) {
+  const p = moonLocalPos(age, tiltDeg, 1);
+  if (p.x < 0.3) return 0; // moon must sit on the anti-sun side
+  const off = Math.hypot(p.y, p.z);
+  return clamp01((UMBRA_R + MOON_BODY_R - off) / (2 * MOON_BODY_R));
+}
+
 export function approxDate(day) {
   const months = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   let d = Math.floor(((day % 365) + 365) % 365);

@@ -139,6 +139,20 @@ h1 { font-size: 17px; letter-spacing: 1px; text-shadow: 0 0 16px rgba(122, 162, 
 #eclipse-extras button:hover { border-color: var(--accent); }
 #eclipse-extras button.active { background: var(--accent); border-color: var(--accent); color: #04060f; font-weight: 600; }
 
+#eclipse-inset {
+  position: absolute;
+  right: 16px; bottom: 86px;
+  z-index: 10;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  text-align: center;
+}
+#eclipse-view-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+#eclipse-canvas { display: block; margin: 0 auto; border-radius: 8px; }
+#eclipse-progress { font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 7px; font-variant-numeric: tabular-nums; }
+
 .eclipse-banner { font-weight: 700; line-height: 1.5; border-radius: 10px; padding: 8px 10px; }
 .eclipse-banner.solar { background: rgba(20, 24, 40, 0.9); border: 1px solid var(--accent); color: var(--accent); }
 .eclipse-banner.lunar { background: rgba(70, 20, 14, 0.55); border: 1px solid #e06a52; color: #ffb0a0; }
@@ -176,5 +190,6 @@ h1 { font-size: 17px; letter-spacing: 1px; text-shadow: 0 0 16px rgba(122, 162, 
 @media (max-width: 720px) {
   #info-panel { width: auto; right: 16px; font-size: 13px; }
   #moon-inset { bottom: auto; top: 110px; }
+  #eclipse-inset { bottom: auto; top: 110px; }
   h1 { display: none; }
 }

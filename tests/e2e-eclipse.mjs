@@ -1,4 +1,6 @@
-// Visual check for earth-moon-sun: screenshots of day-night pin + eclipse mode.
+// E2E for earth-moon-sun eclipse mode with realistic light + cinematic sweep.
+// The preset buttons start an ~6-12s slow-motion animation into totality, so
+// banners are awaited with waitForFunction instead of fixed sleeps.
 import puppeteer from 'puppeteer-core';
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -13,41 +15,57 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 
-await page.goto('http://localhost:4173/earth-moon-sun/', { waitUntil: 'networkidle0' });
-await new Promise((r) => setTimeout(r, 2000));
-
-// day-night mode: pin should sit on Vietnam at local noon
-await page.click('.mode-btn[data-mode="daynight"]');
-await new Promise((r) => setTimeout(r, 1500));
-await page.screenshot({ path: '/tmp/ems-daynight.png' });
-
-// eclipse mode: default = new moon, flat orbit -> solar eclipse
-await page.click('.mode-btn[data-mode="eclipse"]');
-await new Promise((r) => setTimeout(r, 1200));
-await page.screenshot({ path: '/tmp/ems-eclipse-solar.png' });
-const banner1 = await page.$eval('#info-status', (el) => el.textContent);
-
-// lunar eclipse preset
-await page.click('#btn-lunar');
-await new Promise((r) => setTimeout(r, 800));
-await page.screenshot({ path: '/tmp/ems-eclipse-lunar.png' });
-const banner2 = await page.$eval('#info-status', (el) => el.textContent);
-
-// tilt on at new moon -> miss
-await page.click('#btn-solar');
-await page.click('#btn-tilt');
-await new Promise((r) => setTimeout(r, 800));
-await page.screenshot({ path: '/tmp/ems-eclipse-miss.png' });
-const banner3 = await page.$eval('#info-status', (el) => el.textContent);
+const status = () => page.$eval('#info-status', (el) => el.textContent);
+const waitStatus = (needle, timeout) =>
+  page
+    .waitForFunction(
+      (n) => document.querySelector('#info-status')?.textContent.includes(n),
+      { timeout },
+      needle,
+    )
+    .then(() => true)
+    .catch(() => false);
 
 let failures = 0;
 function check(name, ok, detail = '') {
   console.log(`${ok ? '✓' : '✗'} ${name}${detail ? ' — ' + detail : ''}`);
   if (!ok) failures++;
 }
-check('solar eclipse banner at new moon', banner1.includes('NHẬT THỰC'), banner1);
-check('lunar eclipse banner at full moon', banner2.includes('NGUYỆT THỰC'), banner2);
-check('tilted orbit shows the miss message', banner3.includes('KHÔNG'), banner3);
+
+await page.goto('http://localhost:4173/earth-moon-sun/', { waitUntil: 'networkidle0' });
+await new Promise((r) => setTimeout(r, 2000));
+
+// eclipse mode opens at age 0 (new moon, flat orbit) -> instant solar eclipse
+await page.click('.mode-btn[data-mode="eclipse"]');
+await new Promise((r) => setTimeout(r, 1000));
+check('solar banner on entering eclipse mode', (await status()).includes('NHẬT THỰC'));
+const insetHidden = await page.$eval('#eclipse-inset', (el) => el.hidden);
+check('view-from-Earth inset is visible', insetHidden === false);
+
+// "watch solar eclipse" -> sweep with partial percentages, then totality
+await page.click('#btn-solar');
+check('partial phase shows sun-covered %', await waitStatus('Mặt Trời bị che', 10000));
+await page.screenshot({ path: '/tmp/ems-eclipse-partial.png' });
+check('animation reaches solar totality', await waitStatus('NHẬT THỰC', 25000));
+await new Promise((r) => setTimeout(r, 600));
+const progress1 = await page.$eval('#eclipse-progress', (el) => el.textContent);
+check('inset progress reads 100% at totality', progress1.includes('100%'), progress1);
+await page.screenshot({ path: '/tmp/ems-eclipse-solar.png' });
+
+// tilt the orbit at the same alignment -> shadows miss, no eclipse
+await page.click('#btn-tilt');
+await new Promise((r) => setTimeout(r, 600));
+check('tilted orbit shows the miss message', (await status()).includes('KHÔNG'));
+await page.screenshot({ path: '/tmp/ems-eclipse-miss.png' });
+await page.click('#btn-tilt'); // tilt back off
+
+// "watch lunar eclipse" -> sweep into the blood moon
+await page.click('#btn-lunar');
+check('partial phase shows moon-in-shadow %', await waitStatus('trong bóng tối', 15000));
+check('animation reaches lunar totality', await waitStatus('NGUYỆT THỰC', 25000));
+await new Promise((r) => setTimeout(r, 600));
+await page.screenshot({ path: '/tmp/ems-eclipse-lunar.png' });
+
 check('no console or page errors', errors.length === 0, errors.slice(0, 2).join(' | '));
 await browser.close();
 console.log(failures === 0 ? '\nECLIPSE E2E PASSED' : `\n${failures} CHECK(S) FAILED`);
