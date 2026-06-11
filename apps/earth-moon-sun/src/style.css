@@ -118,6 +118,32 @@ h1 { font-size: 17px; letter-spacing: 1px; text-shadow: 0 0 16px rgba(122, 162, 
 #phase-name { font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 8px; }
 #phase-fraction { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+#eclipse-extras {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 62px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+#eclipse-extras button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#eclipse-extras button:hover { border-color: var(--accent); }
+#eclipse-extras button.active { background: var(--accent); border-color: var(--accent); color: #04060f; font-weight: 600; }
+
+.eclipse-banner { font-weight: 700; line-height: 1.5; border-radius: 10px; padding: 8px 10px; }
+.eclipse-banner.solar { background: rgba(20, 24, 40, 0.9); border: 1px solid var(--accent); color: var(--accent); }
+.eclipse-banner.lunar { background: rgba(70, 20, 14, 0.55); border: 1px solid #e06a52; color: #ffb0a0; }
+.eclipse-banner.miss { background: rgba(40, 36, 12, 0.55); border: 1px solid #d9b545; color: #f0d780; }
+
 #controls {
   position: absolute;
   left: 0; right: 0; bottom: 0;

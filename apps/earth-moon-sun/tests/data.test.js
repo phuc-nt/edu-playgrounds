@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { langKeysMatch } from '@edu-playgrounds/shared';
 import {
-  YEAR_DAYS, LUNAR_MONTH_DAYS, MARKERS,
+  YEAR_DAYS, LUNAR_MONTH_DAYS, MARKERS, VIETNAM,
   northernSeason, OPPOSITE_SEASON, orbitAngle, phaseAt,
   illuminatedFraction, isDaytime, latLonToVector, approxDate,
+  spinForHour, moonLocalPos, eclipseAt, MOON_INCLINATION_DEG, DISPLAY_TILT_DEG,
 } from '../src/data.js';
 import { STRINGS } from '../src/i18n.js';
 
@@ -74,6 +75,61 @@ describe('day & night', () => {
     expect(Math.hypot(v.x, v.y, v.z)).toBeCloseTo(1);
     expect(latLonToVector(90, 0).y).toBeCloseTo(1);
     expect(latLonToVector(-90, 0).y).toBeCloseTo(-1);
+  });
+
+  it('matches Three.js equirectangular mapping: Greenwich at +X, east toward -Z', () => {
+    const greenwich = latLonToVector(0, 0);
+    expect(greenwich.x).toBeCloseTo(1);
+    expect(greenwich.z).toBeCloseTo(0);
+    // Vietnam (108°E) is past 90°E: behind the +X face, on the -Z side, north
+    const vn = latLonToVector(VIETNAM.lat, VIETNAM.lon);
+    expect(vn.x).toBeCloseTo(-0.3007, 3);
+    expect(vn.y).toBeCloseTo(0.2768, 3);
+    expect(vn.z).toBeCloseTo(-0.9128, 3);
+  });
+
+  it('spinForHour puts local noon facing the sun and has a 24h period', () => {
+    // pin's XZ angle in the spinning frame is -lonR; world angle = -lonR - spin
+    const lonR = VIETNAM.lon * (Math.PI / 180);
+    const worldAngleAtNoon = -lonR - spinForHour(12, VIETNAM.lon);
+    expect(Math.cos(worldAngleAtNoon)).toBeCloseTo(-1); // -X = toward the sun
+    expect(spinForHour(24, VIETNAM.lon) - spinForHour(0, VIETNAM.lon)).toBeCloseTo(Math.PI * 2);
+    // 6 hours later = a quarter turn
+    expect(spinForHour(18, VIETNAM.lon) - spinForHour(12, VIETNAM.lon)).toBeCloseTo(Math.PI / 2);
+  });
+});
+
+describe('eclipses', () => {
+  it('moon sits between earth and sun at age 0, opposite at full moon', () => {
+    const newMoon = moonLocalPos(0);
+    expect(newMoon.x).toBeCloseTo(-1); // toward the sun (-X from earth)
+    expect(newMoon.y).toBeCloseTo(0);
+    const fullMoon = moonLocalPos(LUNAR_MONTH_DAYS / 2);
+    expect(fullMoon.x).toBeCloseTo(1);
+    const quarter = moonLocalPos(LUNAR_MONTH_DAYS / 4);
+    expect(Math.abs(quarter.z)).toBeCloseTo(1);
+  });
+
+  it('tilting the orbit lifts new/full moon off the sun-earth line', () => {
+    const p = moonLocalPos(0, DISPLAY_TILT_DEG);
+    expect(Math.abs(p.y)).toBeCloseTo(Math.sin(DISPLAY_TILT_DEG * Math.PI / 180), 5);
+  });
+
+  it('flat orbit: solar eclipse at new moon, lunar at full, none at quarters', () => {
+    expect(eclipseAt(0, 0)).toBe('solar');
+    expect(eclipseAt(LUNAR_MONTH_DAYS / 2, 0)).toBe('lunar');
+    expect(eclipseAt(LUNAR_MONTH_DAYS / 4, 0)).toBe('none');
+  });
+
+  it('display tilt makes the shadows miss at both alignments', () => {
+    expect(eclipseAt(0, DISPLAY_TILT_DEG)).toBe('none');
+    expect(eclipseAt(LUNAR_MONTH_DAYS / 2, DISPLAY_TILT_DEG)).toBe('none');
+  });
+
+  it('with REAL proportions the real 5.14° tilt correctly skips an ordinary month', () => {
+    const realAlignR = 1.7 / 60; // earth shadow radius / moon distance, in orbit units
+    expect(eclipseAt(0, MOON_INCLINATION_DEG, realAlignR)).toBe('none');
+    expect(eclipseAt(0, 0, realAlignR)).toBe('solar'); // aligned node -> eclipse
   });
 });
 

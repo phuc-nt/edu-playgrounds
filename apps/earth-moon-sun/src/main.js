@@ -5,7 +5,7 @@ import { mountLangSwitch } from '@edu-playgrounds/shared';
 import {
   AXIAL_TILT_DEG, YEAR_DAYS, LUNAR_MONTH_DAYS, MARKERS, VIETNAM,
   northernSeason, OPPOSITE_SEASON, orbitAngle, phaseAt, illuminatedFraction,
-  latLonToVector, approxDate,
+  latLonToVector, approxDate, spinForHour, eclipseAt, DISPLAY_TILT_DEG,
 } from './data.js';
 import { i18n } from './i18n.js';
 
@@ -100,14 +100,17 @@ tiltGroup.add(spinGroup);
 earthGroup.add(tiltGroup);
 scene.add(earthGroup);
 
-// moon, orbiting the earth group
+// moon, orbiting the earth group; the tilt wrapper inclines the whole orbit
+// (eclipse mode only — phases mode keeps it flat)
+const moonOrbitTilt = new THREE.Group();
 const moonPivot = new THREE.Group();
 const moonMat = new THREE.MeshLambertMaterial({ color: 0xb9b9c4 });
 mapOrColor(moonMat, 'textures/2k_moon.jpg', 0xb9b9c4);
 const moon = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), moonMat);
 moon.position.x = MOON_R;
 moonPivot.add(moon);
-earthGroup.add(moonPivot);
+moonOrbitTilt.add(moonPivot);
+earthGroup.add(moonOrbitTilt);
 
 // orbit lines
 function circleLine(radius, color, opacity) {
@@ -124,7 +127,30 @@ function circleLine(radius, color, opacity) {
 const earthOrbitLine = circleLine(ORBIT_R, 0x7aa2ff, 0.35);
 scene.add(earthOrbitLine);
 const moonOrbitLine = circleLine(MOON_R, 0xb9b9c4, 0.35);
-earthGroup.add(moonOrbitLine);
+moonOrbitTilt.add(moonOrbitLine);
+
+// ---------- eclipse shadow visuals ----------
+const shadowMat = new THREE.MeshBasicMaterial({
+  color: 0x05030f, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false,
+});
+// Earth's umbra: truncated cone pointing away from the sun (+X from earth)
+const earthShadow = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.58, 7, 32, 1, true), shadowMat);
+earthShadow.rotation.z = -Math.PI / 2; // +Y -> +X
+earthShadow.position.set(3.5, 0, 0);
+earthShadow.visible = false;
+earthGroup.add(earthShadow);
+// Moon's umbra: small cone cast toward earth, positioned per-frame in world space
+const moonShadow = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.5, 3.1, 24, 1, true), shadowMat.clone());
+moonShadow.material.opacity = 0.65;
+moonShadow.visible = false;
+scene.add(moonShadow);
+// Dark patch where the moon's shadow lands on earth
+const eclipseSpot = new THREE.Mesh(
+  new THREE.CircleGeometry(0.34, 24),
+  new THREE.MeshBasicMaterial({ color: 0x05060c, transparent: true, opacity: 0.92, side: THREE.DoubleSide }),
+);
+eclipseSpot.visible = false;
+scene.add(eclipseSpot);
 
 // season markers around the orbit (CSS2D labels)
 const markerObjects = MARKERS.map((m) => {
@@ -149,6 +175,10 @@ const moonInset = document.getElementById('moon-inset');
 const moonCanvas = document.getElementById('moon-canvas');
 const phaseName = document.getElementById('phase-name');
 const phaseFraction = document.getElementById('phase-fraction');
+const eclipseExtras = document.getElementById('eclipse-extras');
+const btnSolar = document.getElementById('btn-solar');
+const btnLunar = document.getElementById('btn-lunar');
+const btnTilt = document.getElementById('btn-tilt');
 
 // ---------- modes ----------
 const MODE_CONFIG = {
@@ -179,10 +209,20 @@ const MODE_CONFIG = {
     camera: [ORBIT_R + 3.4, 1.8, 6.2],
     target: [ORBIT_R, 0, 0],
   },
+  eclipse: {
+    slider: { min: 0, max: 29.5, step: 0.05, value: 0 },
+    labelKey: 'moonAge',
+    hintKey: 'eclipseHint',
+    whyKey: 'eclipseWhy',
+    playRate: 1.6,
+    camera: [ORBIT_R - 2, 3, 10.5],
+    target: [ORBIT_R, 0, 0],
+  },
 };
 
 let mode = 'seasons';
 let playing = false;
+let tilted = false;
 
 function setMode(next) {
   mode = next;
@@ -196,20 +236,23 @@ function setMode(next) {
 
   earthOrbitLine.visible = mode === 'seasons';
   markerObjects.forEach((m) => (m.label.visible = mode === 'seasons'));
-  moonOrbitLine.visible = mode === 'phases';
-  moonPivot.visible = mode === 'phases';
+  const moonVisible = mode === 'phases' || mode === 'eclipse';
+  moonOrbitLine.visible = moonVisible;
+  moonPivot.visible = moonVisible;
   moonInset.hidden = mode !== 'phases';
   pin.visible = mode === 'daynight';
+  earthShadow.visible = mode === 'eclipse';
+  eclipseExtras.hidden = mode !== 'eclipse';
+  if (mode !== 'eclipse') {
+    moonOrbitTilt.rotation.z = 0;
+    moonShadow.visible = false;
+    eclipseSpot.visible = false;
+    moonMat.color.set(0xffffff);
+  }
 
   if (mode !== 'seasons') earthGroup.position.copy(EARTH_POS_FIXED);
   refreshTexts();
   update();
-}
-
-// VN noon faces the sun (-X from the fixed earth position): see data.js notes.
-function spinForHour(hour) {
-  const lonRad = VIETNAM.lon * (Math.PI / 180);
-  return -Math.PI / 2 - lonRad + ((hour - 12) / 24) * Math.PI * 2;
 }
 
 function drawMoonInset(age) {
@@ -277,8 +320,49 @@ function update() {
     phaseFraction.textContent = `${t('illuminated')}: ${f}%`;
     drawMoonInset(v);
     infoStatus.innerHTML = `<div class="row"><span class="label">${t('phase')}</span><strong>${phase.emoji} ${t(phase.id)}</strong></div>`;
+  } else if (mode === 'eclipse') {
+    const angle = -(v / LUNAR_MONTH_DAYS) * Math.PI * 2 + Math.PI;
+    moonPivot.rotation.y = angle;
+    moonOrbitTilt.rotation.z = tilted ? THREE.MathUtils.degToRad(DISPLAY_TILT_DEG) : 0;
+    const state = eclipseAt(v, tilted ? DISPLAY_TILT_DEG : 0, 1.55 / MOON_R);
+
+    const moonWorld = new THREE.Vector3();
+    moon.getWorldPosition(moonWorld);
+    const sunToMoon = moonWorld.clone().normalize(); // sun is at the origin
+
+    // moon's shadow cone: shown around new moon so kids see it hit OR miss
+    const orbitFrac = ((v % LUNAR_MONTH_DAYS) + LUNAR_MONTH_DAYS) % LUNAR_MONTH_DAYS / LUNAR_MONTH_DAYS;
+    const nearNew = Math.cos(orbitFrac * Math.PI * 2) > 0.9;
+    moonShadow.visible = nearNew;
+    if (nearNew) {
+      moonShadow.position.copy(moonWorld).addScaledVector(sunToMoon, 1.55);
+      moonShadow.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), sunToMoon);
+    }
+
+    eclipseSpot.visible = state === 'solar';
+    if (state === 'solar') {
+      const earthToMoon = moonWorld.clone().sub(earthGroup.position).normalize();
+      eclipseSpot.position.copy(earthGroup.position).addScaledVector(earthToMoon, 1.63);
+      eclipseSpot.lookAt(moonWorld);
+    }
+
+    moonMat.color.set(state === 'lunar' ? 0xd05038 : 0xffffff);
+    btnTilt.classList.toggle('active', tilted);
+
+    const phase = phaseAt(v);
+    sliderValue.textContent = `${v.toFixed(1)} / ${LUNAR_MONTH_DAYS}`;
+    const aligned = Math.abs(Math.cos(orbitFrac * Math.PI * 2)) > 0.96;
+    if (state === 'solar') {
+      infoStatus.innerHTML = `<div class="eclipse-banner solar">${t('solarNow')}</div>`;
+    } else if (state === 'lunar') {
+      infoStatus.innerHTML = `<div class="eclipse-banner lunar">${t('lunarNow')}</div>`;
+    } else if (tilted && aligned) {
+      infoStatus.innerHTML = `<div class="eclipse-banner miss">${t('eclipseMiss')}</div>`;
+    } else {
+      infoStatus.innerHTML = `<div class="row"><span class="label">${t('phase')}</span><strong>${phase.emoji} ${t(phase.id)}</strong></div>`;
+    }
   } else {
-    spinGroup.rotation.y = spinForHour(v);
+    spinGroup.rotation.y = spinForHour(v, VIETNAM.lon);
     const pinWorld = new THREE.Vector3();
     pin.getWorldPosition(pinWorld);
     const normal = pinWorld.sub(earthGroup.position).normalize();
@@ -310,6 +394,20 @@ slider.addEventListener('input', () => {
 playBtn.addEventListener('click', () => {
   playing = !playing;
   playBtn.textContent = playing ? t('pause') : t('play');
+});
+btnSolar.addEventListener('click', () => {
+  playing = false;
+  slider.value = 0; // new moon
+  update();
+});
+btnLunar.addEventListener('click', () => {
+  playing = false;
+  slider.value = LUNAR_MONTH_DAYS / 2; // full moon
+  update();
+});
+btnTilt.addEventListener('click', () => {
+  tilted = !tilted;
+  update();
 });
 mountLangSwitch(i18n);
 i18n.onChange(() => {

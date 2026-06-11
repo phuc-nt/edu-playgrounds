@@ -18,6 +18,7 @@
         <button class="mode-btn active" data-mode="seasons" data-i18n="modeSeasons"></button>
         <button class="mode-btn" data-mode="phases" data-i18n="modePhases"></button>
         <button class="mode-btn" data-mode="daynight" data-i18n="modeDayNight"></button>
+        <button class="mode-btn" data-mode="eclipse" data-i18n="modeEclipse"></button>
       </nav>
       <div class="lang-switch">
         <button id="lang-vi" class="active">VI</button>
@@ -38,6 +39,12 @@
       <canvas id="moon-canvas" width="140" height="140"></canvas>
       <div id="phase-name"></div>
       <div id="phase-fraction"></div>
+    </div>
+
+    <div id="eclipse-extras" hidden>
+      <button id="btn-solar" data-i18n="gotoSolar"></button>
+      <button id="btn-lunar" data-i18n="gotoLunar"></button>
+      <button id="btn-tilt" data-i18n="tiltOrbit"></button>
     </div>
 
     <footer id="controls">

@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.1.0] — 2026-06-11
+
+### Added
+- **earth-moon-sun: Eclipses mode** — Earth's umbra cone, the Moon's shadow
+  cone (visibly hitting or missing Earth), dark patch on Earth during a solar
+  eclipse, blood-red Moon during a lunar one; preset buttons for each eclipse
+  and a tilted-orbit toggle that shows why eclipses don't happen every month
+  (real 5.14° inclination verified at true proportions in unit tests; display
+  tilt exaggerated for the compressed scene scale)
+- Dedicated eclipse E2E suite (`tests/e2e-eclipse.mjs`, 4 checks)
+
+### Fixed
+- **earth-moon-sun: Vietnam pin landed in Africa** — `latLonToVector` used a
+  "lon 0 faces +Z" convention while Three.js maps equirectangular textures
+  with Greenwich at +X and east toward −Z; rewrote the mapping and the
+  day-night spin formula to match, with per-axis regression tests
+
 ## [3.0.0] — 2026-06-11
 
 ### Added

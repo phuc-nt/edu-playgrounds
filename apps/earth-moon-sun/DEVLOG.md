@@ -58,6 +58,34 @@ trước: tách logic thuần khỏi DOM, công thức viết trên giấy trư�
 
 (Texture 4 file ~9 MB copy từ solar-system — 0 token.)
 
+## Nâng cấp 2026-06-11 (chiều): nhật–nguyệt thực + fix pin Việt Nam
+
+**Bug pin Việt Nam (báo bởi người dùng, kèm ảnh):** ghim đỏ nằm ở châu Phi thay vì
+Việt Nam. Nguyên nhân: `latLonToVector` dùng quy ước "kinh độ 0 hướng +Z", còn
+Three.js trải texture equirectangular lên `SphereGeometry` với tâm texture
+(Greenwich) hướng **+X** và kinh độ đông tăng về **−Z**. Pin (16°B, 108°Đ) vì thế
+rơi vào ~18°Đ — giữa Chad/Sudan. Sửa: viết lại mapping khớp Three.js
+(`x = cosφ·cosλ, y = sinφ, z = −cosφ·sinλ`), chuyển `spinForHour` vào `data.js`
+và dẫn lại công thức (`π − lonRad + (giờ−12)/24·2π`) kèm 3 test mới: Greenwich
+tại +X, tọa độ pin đúng từng trục, trưa địa phương hướng đúng Mặt Trời, chu kỳ 24h.
+Bài học: **hai công thức tự nhất quán với nhau vẫn có thể cùng sai so với texture**
+— phải test against quy ước của thư viện, không chỉ test nội bộ.
+
+**Chế độ 4 — Nhật–Nguyệt thực:** tái dùng hình học chế độ pha trăng, thêm:
+- Bóng Trái Đất (nón cụt tối kéo về phía đối-Mặt Trời) + bóng Mặt Trăng (nón nhỏ
+  hiện quanh trăng non để thấy nó **trúng hoặc trượt** Trái Đất) + vệt tối trên
+  mặt đất khi nhật thực; Mặt Trăng nhuộm đỏ khi vào bóng Trái Đất.
+- Nút preset 🌑/🌕 nhảy tới đúng cấu hình; nút 📐 nghiêng quỹ đạo — chìa khóa chống
+  ngộ nhận "tháng nào cũng phải có thực": nghiêng vào là bóng trượt, banner giải thích.
+- Toán thuần test được: `moonLocalPos(age, tilt)`, `eclipseAt(age, tilt, alignR)`.
+  Vì cảnh nén khoảng cách Mặt Trăng ~15 lần, độ nghiêng hiển thị phóng đại 25°
+  (text ghi rõ số thật ~5°); nhưng `eclipseAt` với **tỷ lệ thật** (alignR = 1.7/60)
+  cho đúng kết luận: nghiêng 5.14° → tháng thường KHÔNG có thực — có test khẳng định.
+
+7 test mới (tổng 20), E2E riêng `tests/e2e-eclipse.mjs` (4 check: banner nhật thực /
+nguyệt thực / trượt bóng, 0 lỗi console). Thời gian nâng cấp ~25 phút, output thêm
+~4.000 token (data +2,3 kB, main +3,9 kB, i18n +2,1 kB, test +2,4 kB, css +1 kB, E2E 2,3 kB).
+
 ## Cấu trúc
 
 ```

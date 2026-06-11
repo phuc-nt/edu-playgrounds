@@ -71,15 +71,62 @@ export function isDaytime(sunDir, pointNormal) {
 // Da Nang, Vietnam — the "you are here" pin for day–night mode.
 export const VIETNAM = { lat: 16.07, lon: 108.22 };
 
-// Convert lat/lon (degrees) to a unit vector on a sphere where lon 0 faces +Z.
+const DEG = Math.PI / 180;
+
+// Convert lat/lon (degrees) to a unit vector matching how Three.js maps an
+// equirectangular texture onto a SphereGeometry: the texture center (lon 0,
+// Greenwich) faces +X and longitudes increase toward -Z.
 export function latLonToVector(lat, lon) {
-  const phi = (90 - lat) * (Math.PI / 180);
-  const theta = lon * (Math.PI / 180);
+  const latR = lat * DEG;
+  const lonR = lon * DEG;
   return {
-    x: Math.sin(phi) * Math.sin(theta),
-    y: Math.cos(phi),
-    z: Math.sin(phi) * Math.cos(theta),
+    x: Math.cos(latR) * Math.cos(lonR),
+    y: Math.sin(latR),
+    z: -Math.cos(latR) * Math.sin(lonR),
   };
+}
+
+// Spin angle (rotation about +Y) so that local solar time at the given
+// longitude matches `hour`. The pin sits at XZ angle -lonR in the spinning
+// frame and a rotation s moves it to (-lonR - s); local noon must face the
+// sun, which lies at angle PI (-X) as seen from the fixed earth position.
+export function spinForHour(hour, lonDeg) {
+  return Math.PI - lonDeg * DEG + ((hour - 12) / 24) * Math.PI * 2;
+}
+
+// ---------- eclipses ----------
+
+// The Moon's real orbital inclination vs the ecliptic. In the scene the Moon
+// is drawn ~15x too close, so at 5° the shadows would still connect every
+// month; the display tilt is exaggerated to keep the geometry honest at toy
+// scale (the i18n text quotes the real 5°).
+export const MOON_INCLINATION_DEG = 5.14;
+export const DISPLAY_TILT_DEG = 25;
+
+// Moon position relative to Earth, in units of the orbit radius. Age 0 puts
+// the Moon between Earth and Sun (toward -X); the orbit plane is tilted about
+// the Z axis so new/full moon are exactly where the tilt lifts it off the
+// Sun-Earth line.
+export function moonLocalPos(age, tiltDeg = 0, r = 1) {
+  const a = (((age % LUNAR_MONTH_DAYS) + LUNAR_MONTH_DAYS) % LUNAR_MONTH_DAYS / LUNAR_MONTH_DAYS) * Math.PI * 2;
+  const x0 = -r * Math.cos(a);
+  const z0 = -r * Math.sin(a);
+  const f = tiltDeg * DEG;
+  return { x: x0 * Math.cos(f), y: x0 * Math.sin(f), z: z0 };
+}
+
+// 'solar' | 'lunar' | 'none'. alignR is how close (in orbit-radius units) the
+// Moon must sit to the Sun–Earth line for the shadows to connect. With real
+// proportions (alignR ≈ earthRadius/moonDistance ≈ 1.7/60) the real 5.14°
+// tilt correctly produces NO eclipse in an ordinary month.
+export function eclipseAt(age, tiltDeg = 0, alignR = 0.35) {
+  const p = moonLocalPos(age, tiltDeg, 1);
+  if (Math.abs(p.y) > alignR) return 'none';
+  const a = (((age % LUNAR_MONTH_DAYS) + LUNAR_MONTH_DAYS) % LUNAR_MONTH_DAYS / LUNAR_MONTH_DAYS) * Math.PI * 2;
+  const c = Math.cos(a);
+  if (c > 0.96) return 'solar';
+  if (c < -0.96) return 'lunar';
+  return 'none';
 }
 
 export function approxDate(day) {
