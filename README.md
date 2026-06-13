@@ -17,6 +17,7 @@ A collection of **bilingual (VI/EN)** interactive simulations for curious elemen
 |---|---|---|
 | 🪐 [solar-system](apps/solar-system/) | Hệ Mặt Trời 3D — 2 phiên bản để so sánh: v1 cổ điển gọn nhẹ, v2 texture NASA + tour, đố vui, cân vũ trụ / 3D solar system — classic v1 vs. vivid educational v2 | [v1](https://solar-system-4vw.pages.dev/solar-system/v1) · [v2](https://solar-system-4vw.pages.dev/solar-system/v2) |
 | 🌗 [earth-moon-sun](apps/earth-moon-sun/) | Bốn mùa, pha Mặt Trăng, ngày–đêm và nhật–nguyệt thực với ánh sáng thật (3D) / Seasons, moon phases, day–night & realistic eclipses (3D) | [open](https://solar-system-4vw.pages.dev/earth-moon-sun/) |
+| ⭐ [star-life](apps/star-life/) | Vòng đời ngôi sao theo khối lượng + biểu đồ HR (3D) / Stellar life cycle driven by mass + HR diagram (3D) | [open](https://solar-system-4vw.pages.dev/star-life/) |
 
 ## 🧭 Định hướng / Vision
 
@@ -49,7 +50,8 @@ edu-playgrounds/
 │   └── shared/           # @edu-playgrounds/shared — i18n factory, lang switch, test helpers
 ├── apps/                 # one npm workspace per app
 │   ├── solar-system/     # v1.html + v2.html, src/ src2/ tests/ public/
-│   └── earth-moon-sun/   # Three.js, 4 modes: seasons / phases / day-night / eclipses
+│   ├── earth-moon-sun/   # Three.js, 4 modes: seasons / phases / day-night / eclipses
+│   └── star-life/        # Three.js, 3 modes: explore-by-mass / star's life / HR diagram
 └── dist/                 # build output: hub + one folder per app
 ```
 

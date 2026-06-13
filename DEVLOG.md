@@ -9,6 +9,7 @@ Each app keeps its own dev log. File này là mục lục + tổng kết tích l
 |---|---|---|---|
 | 🪐 solar-system (v1 + v2) | [apps/solar-system/DEVLOG.md](apps/solar-system/DEVLOG.md) | ~22 phút | ~37.300 |
 | 🌗 earth-moon-sun | [apps/earth-moon-sun/DEVLOG.md](apps/earth-moon-sun/DEVLOG.md) | ~7 ph 07 s ¹ | ~8.600 |
+| ⭐ star-life | [apps/star-life/DEVLOG.md](apps/star-life/DEVLOG.md) | ~25 phút | ~11.000 |
 
 ¹ gồm cả việc tạo `packages/shared` và copy texture.
 

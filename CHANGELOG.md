@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [4.0.0] — 2026-06-11
+
+### Added
+- **New app: ⭐ star-life — stellar life cycle** (Three.js, 3 modes, 19 unit
+  tests). A glowing 3D star you drive by mass, with real astrophysics:
+  - *Explore by mass*: drag the mass slider and watch spectral class, surface
+    temperature (blackbody color), luminosity, radius and lifetime update from
+    textbook scaling laws (L ∝ M³·⁵, t ∝ M⁻²·⁵), plus the supernova / white
+    dwarf / neutron star / black hole fate
+  - *A star's life*: scrub one star through nebula → protostar → main sequence
+    → red giant → remnant, the 3D star swelling and changing color (cool red
+    giant, copper accretion-disk black hole) along the way
+  - *HR diagram*: a live Hertzsprung–Russell chart with the main-sequence band
+    and real reference stars (Sun, Sirius, Betelgeuse, Rigel, Proxima); your
+    star is marked as it moves
+  - Anti-misconception hooks: stars aren't eternal and don't "burn" like fire;
+    massive stars die *young*, not old
+- Dedicated star-life E2E suite (`tests/e2e-star-life.mjs`, 13 checks)
+
+### Removed
+- **Four shallow apps** (water-cycle, refraction, food-chain, plate-tectonics)
+  and the combined `e2e-apps` smoke suite. They worked but were too thin in
+  UI/UX and content next to solar-system and earth-moon-sun; the project now
+  favors fewer, deeper simulations (3D, real data, multiple modes, realistic
+  light/animation)
+
 ## [3.2.0] — 2026-06-11
 
 ### Added

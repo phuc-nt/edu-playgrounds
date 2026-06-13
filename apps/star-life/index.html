@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vòng đời ngôi sao | Star Life Cycle</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⭐</text></svg>" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="left">
+        <a href="/" id="back-link" title="Edu Playgrounds">⌂</a>
+        <h1 data-i18n="title">Vòng đời ngôi sao</h1>
+      </div>
+      <nav id="modes">
+        <button class="mode-btn active" data-mode="explore" data-i18n="modeExplore"></button>
+        <button class="mode-btn" data-mode="life" data-i18n="modeLife"></button>
+        <button class="mode-btn" data-mode="hr" data-i18n="modeHR"></button>
+      </nav>
+      <div class="lang-switch">
+        <button id="lang-vi" class="active">VI</button>
+        <button id="lang-en">EN</button>
+      </div>
+    </header>
+
+    <div id="scene-container"></div>
+
+    <div id="hint"></div>
+
+    <aside id="info-panel">
+      <div id="info-status"></div>
+      <p id="info-why"></p>
+    </aside>
+
+    <!-- HR diagram, shown in hr mode -->
+    <div id="hr-inset" hidden>
+      <canvas id="hr-canvas" width="240" height="220"></canvas>
+    </div>
+
+    <footer id="controls">
+      <label id="slider-label" for="value-slider"></label>
+      <input type="range" id="value-slider" min="0.1" max="50" step="0.1" value="1" />
+      <span id="slider-value"></span>
+      <button id="play-btn"></button>
+    </footer>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
