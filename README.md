@@ -18,6 +18,7 @@ A collection of **bilingual (VI/EN)** interactive simulations for curious elemen
 | 🪐 [solar-system](apps/solar-system/) | Hệ Mặt Trời 3D — 2 phiên bản để so sánh: v1 cổ điển gọn nhẹ, v2 texture NASA + tour, đố vui, cân vũ trụ / 3D solar system — classic v1 vs. vivid educational v2 | [v1](https://solar-system-4vw.pages.dev/solar-system/v1) · [v2](https://solar-system-4vw.pages.dev/solar-system/v2) |
 | 🌗 [earth-moon-sun](apps/earth-moon-sun/) | Bốn mùa, pha Mặt Trăng, ngày–đêm và nhật–nguyệt thực với ánh sáng thật (3D) / Seasons, moon phases, day–night & realistic eclipses (3D) | [open](https://solar-system-4vw.pages.dev/earth-moon-sun/) |
 | ⭐ [star-life](apps/star-life/) | Vòng đời ngôi sao theo khối lượng + biểu đồ HR (3D) / Stellar life cycle driven by mass + HR diagram (3D) | [open](https://solar-system-4vw.pages.dev/star-life/) |
+| 🌌 [night-sky](apps/night-sky/) | Bầu trời sao thật (HYG) từ mọi vĩ độ/giờ + 16 chòm sao (3D) / Real night sky (HYG) from any latitude/time + 16 constellations (3D) | [open](https://solar-system-4vw.pages.dev/night-sky/) |
 
 ## 🧭 Định hướng / Vision
 
@@ -51,7 +52,8 @@ edu-playgrounds/
 ├── apps/                 # one npm workspace per app
 │   ├── solar-system/     # v1.html + v2.html, src/ src2/ tests/ public/
 │   ├── earth-moon-sun/   # Three.js, 4 modes: seasons / phases / day-night / eclipses
-│   └── star-life/        # Three.js, 3 modes: explore-by-mass / star's life / HR diagram
+│   ├── star-life/        # Three.js, 3 modes: explore-by-mass / star's life / HR diagram
+│   └── night-sky/        # Three.js star cloud; real HYG catalog + constellation lines
 └── dist/                 # build output: hub + one folder per app
 ```
 
@@ -66,3 +68,5 @@ Mỗi app là một npm workspace độc lập, build vào `dist/<app-name>/` v�
 ## 📄 License
 
 MIT — textures: [Solar System Scope](https://www.solarsystemscope.com/textures/) (CC BY 4.0, NASA data). See [LICENSE](LICENSE).
+
+Star data: night-sky ships a trimmed subset of the [HYG database](https://codeberg.org/astronexus/hyg) (CC BY-SA 4.0) and constellation lines derived from [Stellarium](https://github.com/Stellarium/stellarium-skycultures) western sky culture.

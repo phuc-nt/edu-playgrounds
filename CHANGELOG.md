@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [4.1.0] — 2026-06-11
+
+### Added
+- **New app: 🌌 night-sky — real night sky & constellations** (Three.js, 3
+  modes, 15 unit tests). 2,074 real stars from the HYG catalog (mag ≤ 5.2 plus
+  every star a constellation line needs), rendered as a magnitude-sized,
+  color-index-colored Points cloud on the celestial sphere:
+  - *Sky from a place*: pick a city (or the equator / North Pole) and drag the
+    hour — stars below the horizon dim out, the visible-star count and the
+    brightest star up now update live; full equatorial→horizontal coordinate
+    math (sidereal time, hour angle) as pure, tested functions
+  - *Celestial sphere*: the whole sky as one labelled ball you can spin, with
+    named bright stars (Sirius, Vega, Betelgeuse…) and constellation figures
+  - *Famous constellations*: a tappable list of 16 well-known constellations
+    (Orion, Big Dipper, Scorpius, Southern Cross…) with bilingual cultural
+    names; selecting one flies the camera to it and highlights its figure
+  - Anti-misconception hooks: it's the Earth turning, not the sky; a
+    constellation is a line-of-sight illusion — those stars aren't neighbors
+  - Ships a trimmed ~80 KB star bundle + constellation lines (HYG CC BY-SA,
+    Stellarium western sky culture)
+- Dedicated night-sky E2E suite (`tests/e2e-night-sky.mjs`, 13 checks)
+
 ## [4.0.0] — 2026-06-11
 
 ### Added
