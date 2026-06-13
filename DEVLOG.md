@@ -9,13 +9,14 @@ Each app keeps its own dev log. File này là mục lục + tổng kết tích l
 |---|---|---|---|
 | 🪐 solar-system (v1 + v2) | [apps/solar-system/DEVLOG.md](apps/solar-system/DEVLOG.md) | ~22 phút | ~37.300 |
 | 🌗 earth-moon-sun | [apps/earth-moon-sun/DEVLOG.md](apps/earth-moon-sun/DEVLOG.md) | ~7 ph 07 s ¹ | ~8.600 |
-| 💧 water-cycle | [apps/water-cycle/DEVLOG.md](apps/water-cycle/DEVLOG.md) | ~3 ph 06 s | ~6.000 |
-| 🌈 refraction | [apps/refraction/DEVLOG.md](apps/refraction/DEVLOG.md) | ~3 ph 59 s | ~7.900 |
-| 🦊 food-chain | [apps/food-chain/DEVLOG.md](apps/food-chain/DEVLOG.md) | ~3 ph 38 s | ~6.400 |
-| 🌋 plate-tectonics | [apps/plate-tectonics/DEVLOG.md](apps/plate-tectonics/DEVLOG.md) | ~5 ph 34 s ² | ~7.500 |
 
 ¹ gồm cả việc tạo `packages/shared` và copy texture.
-² gồm ~1 phút gián đoạn do context compaction giữa phiên.
+
+> **2026-06-11 — gỡ 4 app nông.** water-cycle, refraction, food-chain và
+> plate-tectonics đã bị xoá khỏi repo. Chúng chạy được nhưng quá sơ sài về cả
+> UI/UX lẫn nội dung so với solar-system và earth-moon-sun. Quyết định: thà có ít
+> app **chiều sâu** (3D, số liệu thật, nhiều chế độ, ánh sáng/animation thật) còn
+> hơn nhiều app nông. Phần "đợt build 5 app" bên dưới giữ lại làm tư liệu lịch sử.
 
 ## 🚀 Đợt build 5 app (2026-06-11)
 
